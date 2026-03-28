@@ -42,10 +42,19 @@ uv run uvicorn api.main:app --reload
 
 ### 2. Run the Frontend (Next.js)
 
-In a new terminal window, navigate to the `frontend` directory and start the development server:
+The frontend is a **private git submodule** (`frontend/`). Before running it, you need to initialize and pull it:
+
+```bash
+git submodule update --init --recursive
+```
+
+> **Note:** This requires read access to the private frontend repository. If the `frontend/` directory is empty after cloning, request access from the repository maintainer.
+
+Once initialized, install dependencies and start the dev server in a new terminal:
 
 ```bash
 cd frontend
+npm install
 npm run dev
 ```
 *This will start your React application, usually accessible at `http://localhost:3000`.*
